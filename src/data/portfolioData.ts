@@ -21,6 +21,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   screenshotUrl?: string;
+  wireframeUrl?: string;
   galleryPhotos?: { src: string; caption: string }[];
   accentColor: string;
   walkthroughFrames: {
@@ -307,6 +308,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://wedrive.website',
     repoUrl: 'https://github.com/hdanial211/WeDRIVE',
     screenshotUrl: '/assets/projects/wedrive.png',
+    wireframeUrl: '/assets/wireframes/wedrive-wireframe.png',
     accentColor: '#0047ff',
     walkthroughFrames: [
       {
@@ -363,6 +365,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://tranquil-puppy-9a14d5.netlify.app/index.html',
     repoUrl: 'https://github.com/hdanial211/mbxplore',
     screenshotUrl: '/assets/projects/mbxplore.png',
+    wireframeUrl: '/assets/wireframes/mbxplore-wireframe.png',
     galleryPhotos: [
       {
         src: '/assets/personal/hackathon-win.jpg',
@@ -423,6 +426,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://investment-ai-t.vercel.app',
     repoUrl: 'https://github.com/hdanial211/Investment-AI_T',
     screenshotUrl: '/assets/projects/investment-ai.png',
+    wireframeUrl: '/assets/wireframes/investment-ai-wireframe.png',
     accentColor: '#0047ff',
     walkthroughFrames: [
       {
@@ -471,6 +475,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     repoUrl: 'https://github.com/hdanial211/TRADING-RUST-ANTIGRAVITY-CLI-',
     screenshotUrl: '/assets/projects/rust-trading.png',
+    wireframeUrl: '/assets/wireframes/rust-trading-wireframe.png',
     accentColor: '#0f766e',
     walkthroughFrames: [
       {
@@ -513,6 +518,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     repoUrl: 'https://github.com/hdanial211/Academic-Timetable',
     screenshotUrl: '/assets/projects/ftmk-timetable.png',
+    wireframeUrl: '/assets/wireframes/ftmk-timetable-wireframe.png',
     accentColor: '#0f766e',
     walkthroughFrames: [
       {
@@ -555,6 +561,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     repoUrl: 'https://github.com/hdanial211/food-delivery-platform',
     screenshotUrl: '/assets/projects/food-delivery.png',
+    wireframeUrl: '/assets/wireframes/food-delivery-wireframe.png',
     accentColor: '#047857',
     walkthroughFrames: [
       {
@@ -598,6 +605,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://hdanial211.github.io/trip-pagoh-perak-penang/',
     repoUrl: 'https://github.com/hdanial211/trip-pagoh-perak-penang',
     screenshotUrl: '/assets/projects/trip-pagoh.png',
+    wireframeUrl: '/assets/wireframes/trip-pagoh-wireframe.png',
     accentColor: '#0284c7',
     walkthroughFrames: [
       {
