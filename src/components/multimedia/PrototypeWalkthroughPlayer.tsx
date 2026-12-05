@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Film, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Film, Layers, Pause, Play } from 'lucide-react';
 import { ProjectItem } from '../../data/portfolioData';
 
 interface PrototypeWalkthroughPlayerProps {
@@ -25,6 +25,8 @@ export function PrototypeWalkthroughPlayer({ project }: PrototypeWalkthroughPlay
   }, [playing, frames.length]);
 
   const current = frames[activeIdx] ?? frames[0];
+  const metricForStep = project.metrics[activeIdx % project.metrics.length];
+  const decisionForStep = project.hciDecisions[activeIdx % project.hciDecisions.length];
 
   return (
     <div className="editorial-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
@@ -34,7 +36,7 @@ export function PrototypeWalkthroughPlayer({ project }: PrototypeWalkthroughPlay
             <Film size={13} /> Interactive Storyboard Walkthrough
           </div>
           <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.65rem', fontWeight: 400 }}>
-            {project.title} — UX Flow
+            {project.title} — Process &amp; Design Flow
           </h3>
         </div>
 
@@ -94,8 +96,8 @@ export function PrototypeWalkthroughPlayer({ project }: PrototypeWalkthroughPlay
           background: 'var(--bg-elevated)',
           border: '1px solid var(--border-subtle)',
           display: 'grid',
-          gridTemplateColumns: project.screenshotUrl ? '1.15fr 0.85fr' : '1fr',
-          gap: '1.25rem',
+          gridTemplateColumns: project.screenshotUrl ? '1.05fr 0.95fr' : '1.05fr 0.95fr',
+          gap: '1.35rem',
           alignItems: 'center',
         }}
       >
@@ -123,23 +125,87 @@ export function PrototypeWalkthroughPlayer({ project }: PrototypeWalkthroughPlay
           </div>
         </div>
 
-        {project.screenshotUrl && (
+        {/* Synchronized Per-Step Blueprint & Evidence Card */}
+        <div
+          style={{
+            borderRadius: 'var(--radius-md)',
+            overflow: 'hidden',
+            border: '1px solid var(--border-strong)',
+            background: '#0b0d12',
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
           <div
+            className="mono"
             style={{
-              borderRadius: 'var(--radius-md)',
-              overflow: 'hidden',
-              border: '1px solid var(--border-strong)',
-              aspectRatio: '16 / 10',
-              background: '#141416',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '0.5rem 0.75rem',
+              fontSize: '0.7rem',
+              color: '#93c5fd',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              background: '#11131a',
             }}
           >
-            <img
-              src={project.screenshotUrl}
-              alt={`${project.title} live visual preview`}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
-            />
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <Layers size={12} /> {current.step}
+            </span>
+            <span style={{ color: '#cbd5e1' }}>
+              {metricForStep ? `${metricForStep.label}: ${metricForStep.value}` : project.badge}
+            </span>
           </div>
-        )}
+
+          {project.screenshotUrl ? (
+            <div style={{ position: 'relative', aspectRatio: '16 / 10', background: '#0b0d12' }}>
+              <img
+                src={project.screenshotUrl}
+                alt={`${project.title} — ${current.title}`}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center', display: 'block' }}
+              />
+              <div
+                className="mono"
+                style={{
+                  position: 'absolute',
+                  left: '10px',
+                  right: '10px',
+                  bottom: '10px',
+                  padding: '0.45rem 0.65rem',
+                  borderRadius: '6px',
+                  background: 'rgba(11, 13, 18, 0.9)',
+                  border: '1px solid rgba(96, 165, 250, 0.45)',
+                  color: '#f4f4f5',
+                  fontSize: '0.72rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                }}
+              >
+                <span style={{ color: '#93c5fd', fontWeight: 600 }}>{current.uiHint}</span>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {current.title}
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', color: '#e2e8f0' }}>
+              <div className="mono" style={{ fontSize: '0.72rem', color: '#60a5fa' }}>
+                APPLIED FOCUS // {current.uiHint.toUpperCase()}
+              </div>
+              <div style={{ fontSize: '0.88rem', lineHeight: 1.5, color: '#cbd5e1' }}>
+                {decisionForStep}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', paddingTop: '0.35rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                {project.techStack.slice(0, 4).map((t) => (
+                  <span key={t} className="mono" style={{ fontSize: '0.68rem', padding: '0.2rem 0.5rem', borderRadius: '4px', background: 'rgba(255,255,255,0.08)', color: '#93c5fd' }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

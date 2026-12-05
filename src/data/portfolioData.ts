@@ -21,6 +21,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   screenshotUrl?: string;
+  galleryPhotos?: { src: string; caption: string }[];
   accentColor: string;
   walkthroughFrames: {
     step: string;
@@ -43,6 +44,9 @@ export interface AcademicItem {
   coursework: string[];
   achievements: string[];
   photoUrl?: string;
+  photoCaption?: string;
+  secondaryPhotoUrl?: string;
+  secondaryPhotoCaption?: string;
   industrialTraining?: {
     company: string;
     role: string;
@@ -110,13 +114,17 @@ export const ACADEMIC_HISTORY: AcademicItem[] = [
       '2nd Place Winner — Hackathon (MBXplore Night Market Navigator)',
       'Shipped Next.js, Java HTTP, Python OR-Tools & Supabase systems',
     ],
+    photoUrl: '/assets/personal/hackathon-cert.jpg',
+    photoCaption: '2nd Place Certificate — Hackathon: Battle of Coders (D\'FTMK Technity 2026)',
+    secondaryPhotoUrl: '/assets/personal/hackathon-win.jpg',
+    secondaryPhotoCaption: 'Battle of Coders Hackathon Award — FTMK UTeM',
   },
   {
     id: 'utem-diploma',
     period: 'Pre-Degree Tertiary',
     institution: 'Universiti Teknikal Malaysia Melaka (UTeM)',
     program: 'Diploma in Electrical Engineering',
-    field: 'Faculty of Electrical Engineering (FKE) · Incl. Industrial Training',
+    field: 'Faculty of Electrical Engineering (FKE)',
     location: 'Durian Tunggal, Melaka',
     status: 'Graduated',
     highlight: 'UTeM Convocation Graduate · Includes Industrial Training at VTech',
@@ -134,7 +142,10 @@ export const ACADEMIC_HISTORY: AcademicItem[] = [
       'Completed compulsory Diploma Industrial Training at VTech (electrical testing & fault isolation)',
       'Transitioned into Bachelor of Computer Science (Software Development)',
     ],
-    photoUrl: '/assets/danial-utem-grad.jpg',
+    photoUrl: '/assets/personal/convo-lake.jpg',
+    photoCaption: 'UTeM Convocation Portrait (Lakeside Scroll)',
+    secondaryPhotoUrl: '/assets/personal/convo-closeup.jpg',
+    secondaryPhotoCaption: 'UTeM Diploma Electrical Convocation',
     industrialTraining: {
       company: 'VTech',
       role: 'Diploma Industrial Training — Electrical & QA Testing',
@@ -350,7 +361,18 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Hosting', value: 'Netlify Live' },
     ],
     liveUrl: 'https://tranquil-puppy-9a14d5.netlify.app/index.html',
+    repoUrl: 'https://github.com/hdanial211/mbxplore',
     screenshotUrl: '/assets/projects/mbxplore.png',
+    galleryPhotos: [
+      {
+        src: '/assets/personal/hackathon-win.jpg',
+        caption: 'Tempat Kedua · DTC Battle of Coders Hackathon 2026 (RM 250)',
+      },
+      {
+        src: '/assets/personal/hackathon-cert.jpg',
+        caption: 'Certificate of Achievement — Second Place D\'FTMK Technity 2026',
+      },
+    ],
     accentColor: '#b45309',
     walkthroughFrames: [
       {
@@ -398,7 +420,9 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Strategy', value: 'RSI + MA Engine' },
       { label: 'Safety', value: 'Hard Cap Guard' },
     ],
-    repoUrl: 'https://github.com/hdanial211/investment-ai',
+    liveUrl: 'https://investment-ai-t.vercel.app',
+    repoUrl: 'https://github.com/hdanial211/Investment-AI_T',
+    screenshotUrl: '/assets/projects/investment-ai.png',
     accentColor: '#0047ff',
     walkthroughFrames: [
       {
@@ -445,6 +469,8 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Terminals', value: 'MQL4 & MQL5' },
       { label: 'Focus', value: 'Deterministic Risk' },
     ],
+    repoUrl: 'https://github.com/hdanial211/TRADING-RUST-ANTIGRAVITY-CLI-',
+    screenshotUrl: '/assets/projects/rust-trading.png',
     accentColor: '#0f766e',
     walkthroughFrames: [
       {
@@ -486,6 +512,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Institution', value: 'UTeM FTMK' },
     ],
     repoUrl: 'https://github.com/hdanial211/Academic-Timetable',
+    screenshotUrl: '/assets/projects/ftmk-timetable.png',
     accentColor: '#0f766e',
     walkthroughFrames: [
       {
@@ -527,6 +554,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Security', value: 'JWT + BCrypt' },
     ],
     repoUrl: 'https://github.com/hdanial211/food-delivery-platform',
+    screenshotUrl: '/assets/projects/food-delivery.png',
     accentColor: '#047857',
     walkthroughFrames: [
       {

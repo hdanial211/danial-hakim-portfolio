@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Menu, Moon, Search, Settings, Sun, X } from 'lucide-react';
 import { NAV_PAGES, PROFILE } from '../../data/portfolioData';
 import { useHciSettings } from '../../context/HciSettingsContext';
@@ -9,9 +10,17 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenPalette }: NavbarProps) {
-  const { theme, toggleTheme } = useHciSettings();
+  const { theme, toggleTheme, reducedMotion } = useHciSettings();
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const isNavActive = (path: string) => {
     if (path === '/') return pathname === '/';
@@ -22,7 +31,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
   };
 
   return (
-    <header className="site-header glass-surface">
+    <header className={`site-header glass-surface ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar-inner">
         <NavLink to="/" className="brand-link" onClick={() => setDrawerOpen(false)}>
           <span className="avatar-circle brand-avatar" aria-hidden="true">
@@ -56,10 +65,22 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
               <NavLink
                 key={item.path}
                 to={item.path}
-                className={`btn-pill nav-item ${active ? 'nav-item-active' : ''}`}
+                className={`btn-pill nav-item nav-item-motion ${active ? 'nav-item-active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
-                {item.short}
+                {active && (
+                  <motion.span
+                    layoutId="nav-pill-active"
+                    className="nav-pill-bg"
+                    aria-hidden="true"
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 2 }}>{item.short}</span>
               </NavLink>
             );
           })}

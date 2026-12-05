@@ -5,6 +5,7 @@ import { PROJECTS } from '../data/portfolioData';
 import { BeforeAfterSlider } from '../components/multimedia/BeforeAfterSlider';
 import { PrototypeWalkthroughPlayer } from '../components/multimedia/PrototypeWalkthroughPlayer';
 import { CustomSelect } from '../components/ui/CustomSelect';
+import { Magnetic } from '../components/ui/Magnetic';
 
 type AnalysisTab = 'overview' | 'hci' | 'stack';
 
@@ -60,14 +61,18 @@ export function CaseStudyPage() {
           <span className="meta-kicker">{project.badge}</span>
           <span className="meta-kicker meta-kicker-muted">{project.role}</span>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-pill btn-primary" style={{ padding: '0.38rem 0.92rem', minBlockSize: '36px', fontSize: '0.8rem' }}>
-              Launch Live Website <ArrowUpRight size={14} />
-            </a>
+            <Magnetic>
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-pill btn-primary btn-offset-cta" style={{ padding: '0.38rem 0.92rem', minBlockSize: '36px', fontSize: '0.8rem' }}>
+                Launch Live Website <ArrowUpRight size={14} />
+              </a>
+            </Magnetic>
           )}
           {project.repoUrl && (
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn-pill btn-secondary" style={{ padding: '0.38rem 0.92rem', minBlockSize: '36px', fontSize: '0.8rem' }}>
-              <Github size={14} /> Source Code
-            </a>
+            <Magnetic>
+              <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn-pill btn-secondary" style={{ padding: '0.38rem 0.92rem', minBlockSize: '36px', fontSize: '0.8rem' }}>
+                <Github size={14} /> Source Code
+              </a>
+            </Magnetic>
           )}
         </div>
       </section>
@@ -101,7 +106,7 @@ export function CaseStudyPage() {
             <div className="index-label">Direct Manipulation Comparison</div>
             <h2 className="section-title">Wireframe Blueprint vs. Live UI</h2>
           </div>
-          <BeforeAfterSlider afterImageUrl={project.screenshotUrl} projectTitle={project.title} />
+          <BeforeAfterSlider project={project} />
         </section>
       )}
 
@@ -109,6 +114,42 @@ export function CaseStudyPage() {
       <section className="rule-section">
         <PrototypeWalkthroughPlayer project={project} />
       </section>
+
+      {/* Verified Photos & Certificates Gallery (when present) */}
+      {project.galleryPhotos && project.galleryPhotos.length > 0 && (
+        <section className="rule-section">
+          <div style={{ marginBottom: '1rem' }}>
+            <div className="index-label">Verified Recognition &amp; Certificates</div>
+            <h2 className="section-title">Competition Proof</h2>
+          </div>
+          <div className="grid-2" style={{ gap: '1.5rem' }}>
+            {project.galleryPhotos.map((item) => (
+              <figure
+                key={item.src}
+                className="editorial-panel"
+                style={{ margin: 0, padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.7rem' }}
+              >
+                <img
+                  src={item.src}
+                  alt={item.caption}
+                  style={{
+                    width: '100%',
+                    height: '440px',
+                    objectFit: 'contain',
+                    objectPosition: 'center',
+                    background: '#0b0d12',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                />
+                <figcaption className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Progressive Disclosure Tabs for Technical & HCI Breakdown */}
       <section className="rule-section">

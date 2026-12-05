@@ -139,7 +139,7 @@ async function main() {
     for (const item of PAGES_TO_CAPTURE) {
       await page.addInitScript((themeVal) => {
         localStorage.setItem(
-          'danial_portfolio_hci_settings_v2',
+          'danial_portfolio_hci_settings_v3',
           JSON.stringify({
             theme: themeVal,
             fontScale: 1,
@@ -449,9 +449,9 @@ async function main() {
           </tr>
         </thead>
         <tbody>
-          <tr><td>01. Home</td><td><code>/</code></td><td>Blueprint Grid Developer Intro Hero, Spatial 3D / TS Card Switcher, 4 Proof Cards &amp; Stack Marquee.</td></tr>
+          <tr><td>01. Home</td><td><code>/</code></td><td>Animated Architectural Hero (Spatial 3D Portrait, Isometric Widget), 5-Card Engineering Bento Grid &amp; 4-Photo Polaroid Fan.</td></tr>
           <tr><td>02. About &amp; Qualities</td><td><code>/about</code></td><td>Year 3 UTeM Bio, Developer System Terminal, 3D Flipping Strength Cards, Tabbed Tech Stack &amp; Printable CV Modal.</td></tr>
-          <tr><td>03. Academic History</td><td><code>/academics</code></td><td>Expandable Timeline: SM Teknik Melaka → UTeM Diploma (Convocation Photo &amp; VTech Attachment) → UTeM CS (Year 3).</td></tr>
+          <tr><td>03. Academic History</td><td><code>/academics</code></td><td>Expandable Timeline: SM Teknik Melaka → UTeM Diploma (Convocation &amp; VTech Attachment) → UTeM CS (Hackathon Cert &amp; Year 3).</td></tr>
           <tr><td>04. Works &amp; Projects</td><td><code>/works</code></td><td>Filterable 8-Project Showcase Grid across FYP, Hackathon, AI/MCP, Rust CLI/MQL5 &amp; Diploma Hardware.</td></tr>
           <tr><td>05. Case Studies</td><td><code>/works/:slug</code></td><td>Interactive Deep-Dive per Project: Direct Manipulation Before/After Slider, Storyboard Player &amp; HCI Tabs.</td></tr>
           <tr><td>06. Display Settings</td><td><code>/settings</code></td><td>Live Accessibility &amp; Theme Preferences (Daylight/Obsidian AAA, Reading Size 88%–120%, Density, Motion &amp; ⌘K).</td></tr>

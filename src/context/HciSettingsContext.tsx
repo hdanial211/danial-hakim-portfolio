@@ -22,14 +22,14 @@ interface HciSettingsContextValue extends HciSettingsState {
 }
 
 const DEFAULT_SETTINGS: HciSettingsState = {
-  theme: 'light',
+  theme: 'dark',
   fontScale: 1,
   density: 'comfortable',
   reducedMotion: false,
   highContrast: false,
 };
 
-const STORAGE_KEY = 'danial_portfolio_hci_settings_v2';
+const STORAGE_KEY = 'danial_portfolio_hci_settings_v3';
 
 const HciSettingsContext = createContext<HciSettingsContextValue | null>(null);
 

@@ -4,7 +4,7 @@ BITM2313 Human-Computer Interaction (UTeM FTMK) — High-Fidelity Multi-Page Int
 
 ## Pages Included (> 5 Pages Required)
 
-1. `/` — **Home**: Developer Introduction Stage (Spatial 3D Portrait / `danial.ts` Code Toggle), Copyable Clone Bar, Stack Marquee, Featured Works, and 5-Core-Link Navigation Architecture (7 Routed Views > 5 Required).
+1. `/` — **Home**: Animated Architectural Hero (Gradient Typography, Isometric Flagship Widget, Preserved Spatial 3D Portrait, Quick Status Strip), 5-Card Interactive Engineering Bento Grid (Animated World Map Arc, Conveyor Pipeline, Filterable Tech Marquee & macOS Dock), Featured Builds, and 4-Photo Polaroid Fan (7 Routed Views > 5 Required).
 2. `/about` — **About & Qualities**: Personal Profile, Interactive Personal Qualities Evidence Explorer, Skill Matrix, and Printable Resume Modal.
 3. `/academics` — **Academic History**: UTeM Bachelor CS (Software Dev), UTeM Diploma in Electrical Engineering (with Convocation Lightbox & embedded VTech Industrial Training), and SM Teknik Melaka (Civil Engineering).
 4. `/works` & `/works/:slug` — **Works & Case Studies**: Category-filterable & searchable showcase of 8 works (WeDRIVE, MBXplore, FTMK Timetable, Bitcoin Investment AI + MCP, Rust/MQL4/MQL5 Trading, Food Delivery, Trip Pagoh, Diploma Hardware & VTech) with nested Before/After Wireframe Sliders and Storyboard Walkthrough Players.

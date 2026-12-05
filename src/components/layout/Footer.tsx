@@ -1,8 +1,29 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BriefcaseBusiness, Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { BriefcaseBusiness, Clock, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { NAV_PAGES, PROFILE } from '../../data/portfolioData';
 
+function getMelakaTime() {
+  try {
+    return new Intl.DateTimeFormat('en-MY', {
+      timeZone: 'Asia/Kuala_Lumpur',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date());
+  } catch {
+    return 'MYT UTC+8';
+  }
+}
+
 export function Footer() {
+  const [melakaTime, setMelakaTime] = useState(getMelakaTime);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setMelakaTime(getMelakaTime()), 30000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -32,6 +53,20 @@ export function Footer() {
             High-fidelity interactive digital portfolio engineered with explicit Human-Computer
             Interaction principles, multimedia showcases, and verified academic &amp; software builds.
           </p>
+          <div
+            className="mono"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              marginTop: '0.85rem',
+              fontSize: '0.74rem',
+              color: 'var(--text-muted)',
+            }}
+          >
+            <Clock size={13} color="var(--accent-primary)" />
+            Melaka, Malaysia · {melakaTime} MYT
+          </div>
         </div>
 
         <div>
@@ -95,6 +130,10 @@ export function Footer() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="footer-watermark-wrap" aria-hidden="true">
+        <div className="footer-watermark-word">Danial Hakim</div>
       </div>
     </footer>
   );

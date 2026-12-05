@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { Award, ChevronDown, ChevronUp, Maximize2, X } from 'lucide-react';
-import { ACADEMIC_HISTORY, PROFILE } from '../data/portfolioData';
+import { ACADEMIC_HISTORY } from '../data/portfolioData';
+
+interface LightboxPhoto {
+  src: string;
+  alt: string;
+}
 
 export function AcademicsPage() {
-  // Progressive disclosure: Degree + Diploma convocation photo open by default, others click-to-expand
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     'utem-bcs': true,
     'utem-diploma': true,
     'sm-teknik': false,
   });
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
 
   const toggleItem = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -28,14 +32,14 @@ export function AcademicsPage() {
   return (
     <div>
       <section>
-        <div className="index-label">Academic History</div>
+        <div className="index-label">Academic History &amp; Certificates</div>
         <h1 className="page-title">
           From Civil &amp; Electrical Engineering to{' '}
-          <span style={{ fontStyle: 'italic', color: 'var(--accent-primary)' }}>Software &amp; AI</span>
+          <span className="dev-shimmer-text">Software &amp; AI</span>
         </h1>
         <p className="lead-copy">
           Click any educational milestone below to expand coursework, embedded Diploma industrial
-          training at VTech, achievements, and convocation highlights.
+          training at VTech, Hackathon Certificate of Achievement, and UTeM convocation highlights.
         </p>
 
         <div
@@ -134,7 +138,7 @@ export function AcademicsPage() {
                       className="panel-reveal"
                       style={{
                         display: 'grid',
-                        gridTemplateColumns: item.photoUrl ? '1.25fr 0.75fr' : '1fr',
+                        gridTemplateColumns: item.photoUrl ? '1.22fr 0.78fr' : '1fr',
                         gap: '1.35rem',
                         alignItems: 'start',
                         paddingTop: '0.35rem',
@@ -196,30 +200,70 @@ export function AcademicsPage() {
                       </div>
 
                       {item.photoUrl && (
-                        <div
-                          style={{
-                            position: 'relative',
-                            borderRadius: 'var(--radius-md)',
-                            overflow: 'hidden',
-                            border: '1px solid var(--border-strong)',
-                            background: '#141416',
-                          }}
-                        >
-                          <img
-                            src={item.photoUrl}
-                            alt="Muhammad Danial Hakim UTeM Diploma Convocation Portrait"
-                            style={{ width: '100%', height: '290px', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
-                          />
-                          <button
-                            type="button"
-                            className="btn-circle btn-circle-sm btn-icon"
-                            style={{ position: 'absolute', top: '10px', right: '10px' }}
-                            onClick={() => setLightboxOpen(true)}
-                            aria-label="Enlarge UTeM convocation photograph"
-                            title="View full photo"
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                          <div
+                            style={{
+                              position: 'relative',
+                              borderRadius: 'var(--radius-md)',
+                              overflow: 'hidden',
+                              border: '1px solid var(--border-strong)',
+                              background: '#141416',
+                            }}
                           >
-                            <Maximize2 size={14} />
-                          </button>
+                            <img
+                              src={item.photoUrl}
+                              alt={item.photoCaption ?? `${item.program} verification image`}
+                              style={{ width: '100%', height: '290px', objectFit: 'contain', objectPosition: 'center', display: 'block', background: '#0b0d12' }}
+                            />
+                            <button
+                              type="button"
+                              className="btn-circle btn-circle-sm btn-icon"
+                              style={{ position: 'absolute', top: '10px', right: '10px' }}
+                              onClick={() =>
+                                setLightboxPhoto({
+                                  src: item.photoUrl!,
+                                  alt: item.photoCaption ?? item.program,
+                                })
+                              }
+                              aria-label={`Enlarge ${item.photoCaption ?? item.program}`}
+                              title="View full photo"
+                            >
+                              <Maximize2 size={14} />
+                            </button>
+                          </div>
+
+                          {item.secondaryPhotoUrl && (
+                            <div
+                              style={{
+                                position: 'relative',
+                                borderRadius: 'var(--radius-md)',
+                                overflow: 'hidden',
+                                border: '1px solid var(--border-subtle)',
+                                background: '#141416',
+                              }}
+                            >
+                              <img
+                                src={item.secondaryPhotoUrl}
+                                alt={item.secondaryPhotoCaption ?? `${item.program} secondary image`}
+                                style={{ width: '100%', height: '215px', objectFit: 'contain', objectPosition: 'center', display: 'block', background: '#0b0d12' }}
+                              />
+                              <button
+                                type="button"
+                                className="btn-circle btn-circle-sm btn-icon"
+                                style={{ position: 'absolute', top: '8px', right: '8px' }}
+                                onClick={() =>
+                                  setLightboxPhoto({
+                                    src: item.secondaryPhotoUrl!,
+                                    alt: item.secondaryPhotoCaption ?? item.program,
+                                  })
+                                }
+                                aria-label={`Enlarge ${item.secondaryPhotoCaption ?? item.program}`}
+                                title="View full photo"
+                              >
+                                <Maximize2 size={14} />
+                              </button>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -231,32 +275,32 @@ export function AcademicsPage() {
         </div>
       </section>
 
-      {lightboxOpen && (
+      {lightboxPhoto && (
         <div
           className="palette-backdrop"
           style={{ alignItems: 'center', padding: '1.5rem' }}
-          onClick={() => setLightboxOpen(false)}
+          onClick={() => setLightboxPhoto(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="UTeM Convocation Photo Lightbox"
+          aria-label="Academic Credential Photo Lightbox"
         >
           <div
             className="modal-surface-pop"
-            style={{ position: 'relative', maxWidth: '520px', width: '100%' }}
+            style={{ position: 'relative', maxWidth: '560px', width: '100%' }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               className="btn-circle btn-circle-md btn-icon"
               style={{ position: 'absolute', top: '12px', right: '12px', zIndex: 2 }}
-              onClick={() => setLightboxOpen(false)}
+              onClick={() => setLightboxPhoto(null)}
               aria-label="Close photo lightbox"
             >
               <X size={18} />
             </button>
             <img
-              src={PROFILE.gradPhoto}
-              alt="Full resolution UTeM graduation photograph of Muhammad Danial Hakim"
+              src={lightboxPhoto.src}
+              alt={lightboxPhoto.alt}
               style={{
                 width: '100%',
                 maxHeight: '84vh',
