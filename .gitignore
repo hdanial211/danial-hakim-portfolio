@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+node_modules.nosync/
+dist/
+.vercel/
+
+# Generated submission bundle (kept locally, excluded from git source)
+submission/
+
+# OS & iCloud placeholders
+.DS_Store
+*.icloud
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local

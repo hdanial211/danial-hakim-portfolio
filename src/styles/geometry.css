@@ -1,0 +1,56 @@
+/* Strict Zero-Oval Geometry Enforcement:
+   - Icon-only circular buttons MUST stay 1:1 exact circles.
+   - Text-bearing buttons MUST expand horizontally as symmetric pills. */
+
+.btn-circle {
+  width: var(--circle-size, 42px) !important;
+  height: var(--circle-size, 42px) !important;
+  min-width: var(--circle-size, 42px) !important;
+  min-height: var(--circle-size, 42px) !important;
+  max-width: var(--circle-size, 42px) !important;
+  max-height: var(--circle-size, 42px) !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+}
+
+.btn-circle-sm {
+  --circle-size: 36px;
+}
+
+.btn-circle-md {
+  --circle-size: 42px;
+}
+
+.btn-circle-lg {
+  --circle-size: 52px;
+}
+
+.btn-pill {
+  border-radius: 9999px !important;
+  white-space: nowrap !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+.avatar-circle {
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}

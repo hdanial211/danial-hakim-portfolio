@@ -1,0 +1,111 @@
+:root {
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ui-font-scale: 1;
+  --ui-density-scale: 1;
+  --ui-motion-scale: 1;
+
+  --card-pad: calc(1.5rem * var(--ui-density-scale));
+  --section-gap: calc(3.75rem * var(--ui-density-scale));
+  --grid-gap: calc(1.5rem * var(--ui-density-scale));
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: calc(180ms * var(--ui-motion-scale)) var(--ease-spring);
+  --transition-med: calc(280ms * var(--ui-motion-scale)) var(--ease-spring);
+  --hover-lift: calc(-1.5px * var(--ui-motion-scale));
+  --press-scale: calc(1 - 0.045 * var(--ui-motion-scale));
+  --press-scale-subtle: calc(1 - 0.02 * var(--ui-motion-scale));
+}
+
+/* Default: Swiss Architectural Daylight Paper */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f5f4f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceae3;
+  --bg-glass: rgba(245, 244, 240, 0.86);
+  --bg-dark-plate: #141416;
+
+  --border-subtle: #dedcd4;
+  --border-strong: #9f9c92;
+
+  --text-primary: #141413;
+  --text-secondary: #43413c;
+  --text-muted: #68655e;
+
+  --accent-primary: #0047ff;
+  --accent-primary-hover: #0037c7;
+  --accent-secondary: #0f766e;
+  --accent-amber: #b45309;
+  --accent-rose: #be123c;
+
+  --accent-soft: rgba(0, 71, 255, 0.08);
+  --accent-teal-soft: rgba(15, 118, 110, 0.09);
+
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-float: 0 18px 40px -16px rgba(20, 20, 19, 0.14);
+  --shadow-press-hover: 0 8px 18px -10px rgba(20, 20, 19, 0.24);
+}
+
+/* Toggleable: True OLED Obsidian Night (Apple HIG aligned, zero neon gradients) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #09090b;
+  --bg-surface: #121215;
+  --bg-elevated: #1b1b20;
+  --bg-glass: rgba(9, 9, 11, 0.86);
+  --bg-dark-plate: #050506;
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #c4c4cc;
+  --text-muted: #9898a3;
+
+  --accent-primary: #4f7cff;
+  --accent-primary-hover: #7096ff;
+  --accent-secondary: #2dd4bf;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+
+  --accent-soft: rgba(79, 124, 255, 0.14);
+  --accent-teal-soft: rgba(45, 212, 191, 0.12);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 22px 48px -16px rgba(0, 0, 0, 0.78);
+  --shadow-press-hover: 0 10px 22px -10px rgba(0, 0, 0, 0.72);
+}
+
+:root[data-high-contrast='true'] {
+  --border-subtle: var(--border-strong);
+}
+
+:root[data-high-contrast='true'][data-theme='light'] {
+  --text-secondary: #141413;
+  --text-muted: #2e2d29;
+  --border-strong: #141413;
+}
+
+:root[data-high-contrast='true'][data-theme='dark'] {
+  --text-secondary: #ffffff;
+  --text-muted: #e4e4e7;
+  --border-strong: rgba(255, 255, 255, 0.65);
+}
+
+@media (forced-colors: active) {
+  .editorial-panel,
+  .btn-primary,
+  .btn-secondary,
+  .btn-icon {
+    border: 1px solid CanvasText;
+  }
+}
