@@ -200,20 +200,19 @@ export function AcademicsPage() {
                       </div>
 
                       {item.photoUrl && (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                           <div
                             style={{
                               position: 'relative',
                               borderRadius: 'var(--radius-md)',
                               overflow: 'hidden',
                               border: '1px solid var(--border-strong)',
-                              background: '#141416',
                             }}
                           >
                             <img
                               src={item.photoUrl}
                               alt={item.photoCaption ?? `${item.program} verification image`}
-                              style={{ width: '100%', height: '290px', objectFit: 'contain', objectPosition: 'center', display: 'block', background: '#0b0d12' }}
+                              style={{ width: '100%', height: 'auto', display: 'block' }}
                             />
                             <button
                               type="button"
@@ -239,13 +238,12 @@ export function AcademicsPage() {
                                 borderRadius: 'var(--radius-md)',
                                 overflow: 'hidden',
                                 border: '1px solid var(--border-subtle)',
-                                background: '#141416',
                               }}
                             >
                               <img
                                 src={item.secondaryPhotoUrl}
                                 alt={item.secondaryPhotoCaption ?? `${item.program} secondary image`}
-                                style={{ width: '100%', height: '215px', objectFit: 'contain', objectPosition: 'center', display: 'block', background: '#0b0d12' }}
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
                               />
                               <button
                                 type="button"

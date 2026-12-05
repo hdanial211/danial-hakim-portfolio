@@ -158,11 +158,11 @@ export function PrototypeWalkthroughPlayer({ project }: PrototypeWalkthroughPlay
           </div>
 
           {project.screenshotUrl ? (
-            <div style={{ position: 'relative', aspectRatio: '16 / 10', background: '#0b0d12' }}>
+            <div style={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', background: 'var(--bg-surface)' }}>
               <img
                 src={project.screenshotUrl}
                 alt={`${project.title} — ${current.title}`}
-                style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center', display: 'block' }}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
               />
               <div
                 className="mono"

@@ -134,10 +134,8 @@ export function CaseStudyPage() {
                   alt={item.caption}
                   style={{
                     width: '100%',
-                    height: '440px',
-                    objectFit: 'contain',
-                    objectPosition: 'center',
-                    background: '#0b0d12',
+                    height: 'auto',
+                    display: 'block',
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--border-subtle)',
                   }}

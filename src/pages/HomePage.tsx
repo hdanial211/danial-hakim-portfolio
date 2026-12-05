@@ -282,9 +282,8 @@ export function HomePage() {
                           style={{
                             width: '100%',
                             aspectRatio: '16 / 10',
-                            objectFit: 'contain',
-                            objectPosition: 'center',
-                            background: '#0b0d12',
+                            objectFit: 'cover',
+                            objectPosition: 'top center',
                             borderRadius: 'var(--radius-md)',
                             border: '1px solid var(--border-strong)',
                             display: 'block',

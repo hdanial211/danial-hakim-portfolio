@@ -53,12 +53,12 @@ export function BeforeAfterSlider({ project }: BeforeAfterSliderProps) {
           if (e.key === 'ArrowRight') setSplitPct((p) => Math.min(92, p + 4));
         }}
       >
-        {/* High-Fidelity Final UI Layer (Uncropped contain framing) */}
-        <div className="ba-layer" style={{ background: '#0b0d12' }}>
+        {/* High-Fidelity Final UI Layer (Full bleed edge-to-edge matching card container) */}
+        <div className="ba-layer" style={{ background: 'var(--bg-surface)' }}>
           <img
             src={project.screenshotUrl}
             alt={`${project.title} high-fidelity live interface`}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
           />
           <span
             className="spec-overlay-label"

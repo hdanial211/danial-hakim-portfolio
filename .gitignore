@@ -1,5 +1,7 @@
 # Dependencies & build output
+node_modules
 node_modules/
+node_modules.nosync
 node_modules.nosync/
 dist/
 .vercel/
